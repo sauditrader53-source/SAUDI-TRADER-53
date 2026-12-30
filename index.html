@@ -1,0 +1,53 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SAUDI TRADER 53</title>
+<style>
+body{margin:0;background:#101827;color:white;font-family:Arial;text-align:center;padding:20px}
+h1{color:#36d399}
+.card{background:#1d293b;padding:20px;border-radius:15px;margin:20px auto;max-width:420px}
+select,input,button{width:100%;padding:14px;margin:8px 0;border:0;border-radius:9px;font-size:16px}
+button{background:#16a34a;color:white;font-weight:bold}
+.signal{font-size:35px;font-weight:bold;padding:20px}
+small{color:#facc15}
+</style>
+</head>
+<body>
+<h1>SAUDI TRADER 53</h1>
+<p>OTC + LIVE Practice Scanner</p>
+<div class="card">
+<label>Market</label>
+<input id="market" value="EUR/USD OTC">
+<label>Timeframe</label>
+<select id="time">
+<option>5 seconds</option>
+<option>10 seconds</option>
+<option>15 seconds</option>
+<option>30 seconds</option>
+<option>1 minute</option>
+<option>2 minutes</option>
+<option>5 minutes</option>
+<option>10 minutes</option>
+</select>
+<button onclick="scan()">START SCANNER</button>
+<div class="signal" id="signal">WAIT</div>
+<p id="info">Practice mode</p>
+<small>এটি ডেমো সিগন্যাল, লাইভ মার্কেট ডেটা নয়।</small>
+</div>
+<script>
+function scan(){
+let s=["BUY","SELL","WAIT"];
+let v=s[Math.floor(Math.random()*3)];
+let box=document.getElementById("signal");
+box.innerText=v;
+box.style.color=v==="BUY"?"#36d399":v==="SELL"?"#fb7185":"#facc15";
+document.getElementById("info").innerText=
+document.getElementById("market").value+" | "+
+document.getElementById("time").value;
+}
+</script>
+</body>
+</html>
